@@ -5,7 +5,7 @@ Codex) OR a chatbot (ChatGPT, Claude, Gemini) can walk the learner through it. I
 you can also just read it top to bottom.
 -->
 
-# M1 Lab, The Agent Line (coding-agent runbook)
+# M1 Lab, Decide What the Agent Is Allowed to Do (coding-agent runbook)
 
 **Deliverable:** `01-agent-line/agent-line-map.md`
 **Builds on:** nothing yet, this is the first lab; it seeds every later module
@@ -39,10 +39,13 @@ exactly one decision at a time) · overwrite files or commit silently · accept 
 one round of push-back. The Step 1 starter action list is *given*, don't invite edits to it; only
 the placement and reasoning are the learner's.
 
+**Start at Step 0, always.** It is required, and every later module assumes it ran. If the learner
+says they already did it, do not skip it: have them re-run `python agent.py` to confirm, then move on.
+
 **Open with this line, then stop and wait for their go-ahead:**
 > "I'll take you through this one step at a time. At each decision I'll suggest options and a
 > recommendation, but *you* make the call, and I won't write, run, or change any files until you say
-> go. Ready for Step 1?"
+> go. We start with Step 0, a one-time setup that gets Cortex running. Ready for Step 0?"
 
 > **Works with any assistant.** If yours can edit files in your repo, have it write to
 > `01-agent-line/agent-line-map.md` *(after you approve each block)* and commit. If it can't (plain
@@ -55,17 +58,19 @@ the placement and reasoning are the learner's.
 
 ## Step 0, One-time build setup  (REQUIRED, ~10 min)
 
-You will run a real Cortex from M2 onward. Set it up now so you never have to hand-write code.
+You will run a real Cortex from M2 onward. Set it up **now**, while there is a room and an instructor
+around, so M2 does not open with everyone debugging Python instead of designing loops. Nothing here
+asks you to write code.
 
 1. On GitHub, use the **`run-your-ai-agent-team-template`** repo (**Use this template → Create a new
    repository**) and open your copy in your coding agent.
 2. ▶️ **RUN setup:** install deps and wire the key. Use the **Setup** prompt in
-   [`00-build/PROMPTS.md`](../00-build/PROMPTS.md), or:
+   [`00-build/PROMPTS.md`](https://github.com/Product-School-Platform/run-your-ai-agent-team-template/blob/main/00-build/PROMPTS.md), or:
    `cd 00-build && pip install -r requirements.txt && cp .env.example .env` (macOS: `python3`/`pip3`).
 3. Add your model API key to `00-build/.env` and **set a hard spend cap** (in `.env` and in the provider
    dashboard). This cap is the first bound you'll formalize in M5. Never commit `.env`.
 4. ▶️ **RUN a smoke test:** `python agent.py` in `00-build/`, confirm a clean happy-path trace prints.
-5. Skim [`00-build/CORTEX-ANATOMY.md`](../00-build/CORTEX-ANATOMY.md), the seven things every submission
+5. Skim [`00-build/CORTEX-ANATOMY.md`](https://github.com/Product-School-Platform/run-your-ai-agent-team-template/blob/main/00-build/CORTEX-ANATOMY.md), the seven things every submission
    must show.
 
 ✅ **CHECKPOINT:** `python agent.py` produces a clean trace and the `.env` (with a spend cap) is set and gitignored.
@@ -164,4 +169,4 @@ permission" is the sentence that keeps you employed.
 
 **Next:** Module 2, Loop Engineering: turn the hand-off into an agent that fires itself.
 
-*Product School · Agentic Loops for PMs · M1 Lab (coding-agent runbook)*
+*Product School · Agentic Workflows & Loops · M1 Lab (coding-agent runbook)*
