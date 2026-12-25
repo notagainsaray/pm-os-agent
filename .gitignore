@@ -22,6 +22,8 @@ __pycache__/
 /runs/
 # Cortex draft output (status updates it drafts locally, never posted)
 00-build/run-output/
+# Local kill switch flag, its presence halts Cortex
+00-build/KILL_SWITCH
 
 # Local-only course material (Product School screenshots), never push
 /course-screens/
