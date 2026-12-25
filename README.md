@@ -2,13 +2,26 @@
 
 > My final project for Product School's **Agentic Loops for PMs** certification. A chief-of-staff agent that turns raw inputs (project state, GitHub/Jira activity, roadmap, past updates) into finished PM work, a leadership status update and a proposed backlog for a human to clear, built loop-first, bounded, grown into a fleet, and shipped up the Trust Ladder.
 
-This is a **template repo**. Click **Use this template → Create a new repository**, name it `pm-os-agent` (or your own agent's name), and fill in one folder per module as you go.
+**Start here:** [the demo and screenshots](06-autonomy/prototype.md) · [eval results](05-bounds-evals/eval-results.md) · [ship plan](06-autonomy/production-and-autonomy.md)
+
+## At a glance
+
+| | |
+|---|---|
+| **What it does** | Drafts the weekly leadership update and proposes backlog stories, from data it can cite |
+| **What it can't do** | Post, commit a date, mark a launch gate, or create, merge or close tickets. Those tools don't exist |
+| **Autonomy today** | **Assisted.** A human approves everything, and no user segment ever gets automatic posting |
+| **Evidence** | 8 of 8 eval cases pass over 60 runs on mock data, at about $0.004 a run. [What they don't prove](05-bounds-evals/bounds-and-evals.md#3-trajectory-eval-suite) |
+| **Next rung** | Supervised, only after 4 weeks and 40 real runs with 95% of updates needing no factual correction and no trust incidents |
+| **Not ready yet** | Runs on mock data only. No alerts, no backup owner, no measured time savings |
+
+**If it fails at 2am:** the run stops itself on a step, time or cost limit, and nothing is sent. The worst case is a missing draft in the morning, which the PM writes by hand. The owner can stop all runs with the kill switch. [Full plan](06-autonomy/production-and-autonomy.md#deployment-plan)
 
 ---
 
 ## The story this repo tells
 
-Strategy first, structure second. This repo is the **build journey of one agent, Cortex**, laid out as the exact sequence of decisions a PM makes when shipping an AI agent team. **Each folder is one framework from the course**, in the order you actually use it, and each ends in a **validation point** — a deliverable, a validator, or an eval — that proves the step is sound before you build on the next one.
+Strategy first, structure second. This repo is the **build journey of one agent, Cortex**, laid out as the exact sequence of decisions a PM makes when shipping an AI agent team. **Each folder is one framework from the course**, in the order you actually use it, and each ends in a **validation point**, a deliverable, a validator or an eval, that proves the step is sound before you build on the next one.
 
 Read it top to bottom as a narrative:
 
@@ -25,61 +38,33 @@ Read it top to bottom as a narrative:
 
 ---
 
-## How each lab runs: paste the module's `LAB.md` into your AI assistant
-
-Every module folder ships a **`LAB.md`** — a runbook written *for your AI assistant*. Instead of reading a
-guide and filling in a form, you **paste the module's `LAB.md` into your coding agent (Claude Code, Cursor,
-Codex) or a chatbot (ChatGPT, Claude, Gemini)** and it walks you through the lab: it asks for your
-decisions one step at a time, writes the deliverable file, runs Cortex where needed, and commits.
-
-| Module | Paste this into your assistant |
-|---|---|
-| M1 | `01-agent-line/LAB.md` |
-| M2 | `02-loop-design/LAB.md` |
-| M3 | `03-orchestration/LAB.md` |
-| M4 | `04-memory-context/LAB.md` |
-| M5 | `05-bounds-evals/LAB.md` |
-| M6 | `06-autonomy/LAB.md` |
-
-A good opener: *"Open `05-bounds-evals/LAB.md` in this repo and walk me through it one step at a time.
-Stop and ask me at every decision."* If your assistant can't read files (plain ChatGPT), paste the
-`LAB.md` contents directly and it will print each block for you to paste into the deliverable file.
-
-> The **prompt pack** in [`00-build/PROMPTS.md`](00-build/PROMPTS.md) is the quick-reference / fallback:
-> the individual prompts the `LAB.md` files use, if you'd rather drive step by step yourself.
-
----
-
 ## Deliverables at a glance
 
 | # | Deliverable | Module | Status | File |
 |---|---|---|---|---|
-| 1 | **Working agent demo** (real run screenshots; link optional) | Built across labs | ☐ | `06-autonomy/prototype.md` |
-| 2 | **Loop Spec** | M2 | ☐ | `02-loop-design/loop-spec.md` |
-| 3 | **Orchestration Map** | M3 | ☐ | `03-orchestration/orchestration-map.md` |
-| 4 | **Insights: build process** | M6 | ☐ | `06-autonomy/build-insights.md` |
-| 5 | **Bounds, trust & autonomy strategy** | M6 | ☐ | `06-autonomy/production-and-autonomy.md` |
+| 1 | **Working agent demo** (real run screenshots; link optional) | Built across labs | ✅ | `06-autonomy/prototype.md` |
+| 2 | **Loop Spec** | M2 | ✅ | `02-loop-design/loop-spec.md` |
+| 3 | **Orchestration Map** | M3 | ✅ | `03-orchestration/orchestration-map.md` |
+| 4 | **Insights: build process** | M6 | ✅ | `06-autonomy/build-insights.md` |
+| 5 | **Bounds, trust & autonomy strategy** | M6 | ✅ | `06-autonomy/production-and-autonomy.md` |
 
 ## The agent in one sentence
 
-_What does your agent do, for whom, and where is the agent line, what does it decide vs. what stays human?_
+Cortex helps product managers turn project activity into a leadership update: it gathers, drafts, checks and flags, and a human decides, posts and commits.
 
 ## Build & demo
 
-- **How you built it:** _which coding agent (Claude Code / Cursor / Codex) you directed, start in `00-build/`_
-- **Demo link:** _[optional shareable URL]_
-- **Run screenshots:** _required, collected M2 to M6 in `06-autonomy/prototype.md`_
+- **How I built it:** I directed Claude Code, starting from the course's `00-build/` starter.
+- **Demo:** the six required moments, with screenshots and raw logs in [`prototype.md`](06-autonomy/prototype.md).
+- **Run it yourself:** see [How to run it](06-autonomy/prototype.md#how-to-run-it).
 
 ## Where it sits on the Trust Ladder
 
-_shadow · assisted · supervised · bounded-autonomous · autonomous, which rung today, and what eval evidence would let it climb the next one?_
+shadow · **assisted** · supervised · bounded-autonomous · autonomous
+
+The offline evals are done. The four-week window on real projects hasn't started, so Cortex stays at assisted.
 
 ---
-
-## How to submit
-
-- Turn the five deliverable files into your final deck (use the **Final Project Deliverables Builder** that ships with the course, it generates `pitch.html` + a clean `README.md` for you, or a tool like Gamma).
-- Submit your own copy to the learning platform within 7 days of your cohort ending.
 
 ## Repo structure
 
@@ -92,6 +77,7 @@ pm-os-agent/
 │   ├── PROMPTS.md                     ← the prompt pack: what to say to your coding agent
 │   ├── CORTEX-ANATOMY.md              ← the 7 things every submission must show
 │   ├── agent.py · critic.py · tools.py · prompts.py
+│   ├── evals.py                       ← runs every scenario and grades the path
 │   └── fixtures/                      ← mock PM tasks + project/roadmap/updates/norms data
 ├── 01-agent-line/
 │   └── agent-line-map.md              ← M1: what to hand to the agent (above vs below the line)
@@ -102,8 +88,10 @@ pm-os-agent/
 ├── 04-memory-context/
 │   └── memory-and-context.md          ← M4: retrieve-vs-long-context + your PM brain
 ├── 05-bounds-evals/
-│   └── bounds-and-evals.md            ← M5: hard bounds + trajectory evals
+│   ├── bounds-and-evals.md            ← M5: hard bounds + trajectory evals
+│   └── eval-results.md                ← latest eval run
 └── 06-autonomy/
+    ├── evidence/                      ← screenshots + raw run logs
     ├── prototype.md                   ← demo + screenshots                ★ Deliverable 1
     ├── build-insights.md              ← friction · learning · aha         ★ Deliverable 4
     └── production-and-autonomy.md     ← dial · Trust Ladder · governance  ★ Deliverable 5

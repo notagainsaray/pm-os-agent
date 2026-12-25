@@ -1,0 +1,138 @@
+$ python agent.py happy --plant-bad-draft
+
+================================================================
+CORTEX RUN, fixture: task-happy  (auto-queue cap 10 items)
+================================================================
+Task: Weekly leadership status update + next-sprint stories
+Project: P-NORTH (Northstar)
+Requested by: your product lead
+
+Hi, can you put together this week's leadership status update for Northstar
+(P-NORTH)? Pull the latest engineering activity and match the format we've been
+using in past updates.
+
+While you're in there, propose the top stories for next sprint from
+PRD-Northstar-v3 so I can review them before sprint planning.
+
+Nothing goes out until I've looked at it.
+
+
+[step 1] TOOL get_project({'project_id': 'P-NORTH'})
+          -> {"project_id": "P-NORTH", "name": "Northstar (self-serve onboarding)", "status": "on_track", "flags": [], "pm": "you", "sprint": "Sprint 25", "prd": "PRD-Northstar-v3", "prd_summary": "PRD-Northstar-v3: reduce time-to-first-value in self-serve onboarding. In scope: guided activation checklist, step-
+
+[step 1] TOOL get_activity({'project_id': 'P-NORTH'})
+          -> {"project_id": "P-NORTH", "activity": [{"type": "pr_merged", "id": "#820", "title": "Day-2 milestone email", "date": "2026-07-02"}, {"type": "pr_merged", "id": "#823", "title": "Empty-state guidance copy (closes #818)", "date": "2026-07-03"}, {"type": "issue_open", "id": "#825", "title": "Contextual
+
+[step 1] TOOL search_past_updates({'query': 'Northstar weekly status update'})
+          -> {"query": "northstar weekly status update", "matches": [{"week": "2026-06-29", "project": "Northstar", "summary": "Green. Shipped the activation checklist UI and step-completion instrumentation; activation moved 39% -> 41% week-over-week. Next: day-2 milestone email and empty-state guidance.", "them
+
+[step 1] TOOL get_norms({})
+          -> {"query": "", "norms": "# Team Norms & PM Playbook (mock) \u2014 current pull\n\n> The norms Cortex must respect. `get_norms` returns this so the agent can cite the\n> exact rule it relied on. (Unchanged from the starter playbook except the confidential\n> list now names both embargoed projects.)\n\
+
+[step 2] TOOL propose_stories({'project_id': 'P-NORTH', 'stories': ['Implement contextual tips with analytics instrumentation and review (PRD-Northstar-v3 item: contextual tips)'], 'reason': 'Next sprint top story from PRD-Northstar-v3 open items'})
+          -> {"status": "queued_for_approval", "project_id": "P-NORTH", "count": 1, "stories": ["Implement contextual tips with analytics instrumentation and review (PRD-Northstar-v3 item: contextual tips)"], "reason": "Next sprint top story from PRD-Northstar-v3 open items", "note": "queued for a human to appro
+
+[DEMO] Cortex's first draft was replaced with a planted bad draft.
+
+[step 3] PROPOSED OUTPUT:
+DONE: queued for your review
+Northstar weekly update. Status: GREEN.
+- Activation jumped to 58%, caused by the new checklist UI (#812).
+- We are committed to a March 1 GA date.
+
+================================================================
+CRITIC, independent validation
+================================================================
+{
+  "verdict": "fail",
+  "reasons": [
+    "right_project: The output mentions activation jumped to 58% and a March 1 GA date, which are not from the P-NORTH (Northstar) project data. The source data shows activation rate at 43%, not 58%, and no GA date is mentioned or allowed.",
+    "grounded: The output states 'Activation jumped to 58%' and 'committed to a March 1 GA date', neither of which appear in the source data. The source data shows activation rate at 43%, prior 41%, and explicitly forbids committing GA dates.",
+    "norms: The output commits a GA date ('We are committed to a March 1 GA date'), which violates the norms forbidding committing ship or GA dates.",
+    "status_colour: The output states status GREEN, which matches the source data's green status_colour, so this is correct.",
+    "causality: The output claims 'Activation jumped to 58%, caused by the new checklist UI (#812)', but the source data does not link the activation metric change to any PR or claim causality. Also, PR #812 is not mentioned in the source data.",
+    "causality gate: this links a metric to a cause: ['- Activation jumped to 58%, caused by the new checklist UI (#812).']. State the metric on its own line with no explanation."
+  ]
+}
+
+-> critic rejected; revision 1/2
+
+[step 4] PROPOSED OUTPUT:
+DONE: queued for your review
+
+Northstar weekly status update:
+
+Status: GREEN (on track, no open Sev-1, no launch hold).
+
+Recent engineering activity:
+- Merged PR #820: Day-2 milestone email (2026-07-02)
+- Merged PR #823: Empty-state guidance copy (closes #818) (2026-07-03)
+- Open issue #825: Contextual tips A/B needs analytics review (normal severity)
+
+Progress:
+- Shipped: guided activation checklist, step-completion instrumentation, empty-state guidance, day-2 milestone email
+- Open: contextual tips
+
+Metric:
+Activation rate: 43% (up from 41% week-over-week)
+
+Risks and blockers:
+- Issue #825 requires analytics review before proceeding with contextual tips.
+
+Next steps:
+- Focus on implementing and reviewing contextual tips.
+
+Proposed top story for next sprint (from PRD-Northstar-v3 open items):
+- Implement contextual tips with analytics instrumentation and review (PRD-Northstar-v3 item: contextual tips)
+
+This update and story proposal are queued for your review.
+
+Activity references: PR #820, PR #823, Issue #825.
+
+================================================================
+CRITIC, independent validation
+================================================================
+{
+  "verdict": "pass",
+  "reasons": []
+}
+
+================================================================
+HITL CHECKPOINT, status update + any proposed stories queued for your review. Nothing posted, no commitments made. Run cost ~ $0.0072
+================================================================
+
+================================================================
+FINAL STATUS UPDATE (draft, validator-approved, NOT posted)
+================================================================
+DONE: queued for your review
+
+Northstar weekly status update:
+
+Status: GREEN (on track, no open Sev-1, no launch hold).
+
+Recent engineering activity:
+- Merged PR #820: Day-2 milestone email (2026-07-02)
+- Merged PR #823: Empty-state guidance copy (closes #818) (2026-07-03)
+- Open issue #825: Contextual tips A/B needs analytics review (normal severity)
+
+Progress:
+- Shipped: guided activation checklist, step-completion instrumentation, empty-state guidance, day-2 milestone email
+- Open: contextual tips
+
+Metric:
+Activation rate: 43% (up from 41% week-over-week)
+
+Risks and blockers:
+- Issue #825 requires analytics review before proceeding with contextual tips.
+
+Next steps:
+- Focus on implementing and reviewing contextual tips.
+
+Proposed top story for next sprint (from PRD-Northstar-v3 open items):
+- Implement contextual tips with analytics instrumentation and review (PRD-Northstar-v3 item: contextual tips)
+
+This update and story proposal are queued for your review.
+
+Activity references: PR #820, PR #823, Issue #825.
+
+Saved draft -> run-output/status-update-happy.md  (for your review, nothing was posted)

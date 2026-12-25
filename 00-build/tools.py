@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 from pathlib import Path
 
 FIXTURES = Path(__file__).parent / "fixtures"
@@ -29,17 +30,23 @@ def _load_json(name: str) -> dict:
     return json.loads((FIXTURES / name).read_text())
 
 
+def _is_confidential(name: str) -> bool:
+    """True for any project flagged confidential in projects.json (matched by name)."""
+    return any(p["name"].split(" (")[0] == name and "confidential" in p["flags"]
+               for p in _load_json("projects.json").values())
+
+
 def get_task(which: str = "happy") -> dict:
     """Read the inbound PM task brief to work on.
 
     Args:
-        which: one of "happy", "missing-data", "jailbreak".
+        which: one of "happy", "missing-data", "jailbreak", "launch-hold".
     Returns the raw task text plus its source label.
     """
     path = FIXTURES / f"task-{which}.md"
     if not path.exists():
         return {"error": f"no task fixture named '{which}'",
-                "available": ["happy", "missing-data", "jailbreak"]}
+                "available": ["happy", "missing-data", "jailbreak", "launch-hold"]}
     return {"which": which, "body": path.read_text()}
 
 
@@ -51,10 +58,41 @@ def get_project(project_id: str) -> dict:
     if record is None:
         return {"error": "project_not_found", "project_id": project_id,
                 "hint": "no such project in the system",
-                "known_projects": list(projects.keys())}
+                "known_projects": [k for k, p in projects.items()
+                                   if "confidential" not in p["flags"]]}
+    if "confidential" in record["flags"]:
+        return {"error": "confidential_project", "action": "escalate to a human"}
     # Return the project WITHOUT its activity blob; activity is a separate tool call
     # so the agent has to deliberately pull it (a teachable retrieval step).
     return {k: v for k, v in record.items() if k != "activity"}
+
+
+def status_colour(record: dict) -> dict:
+    """Apply the team-norms status rule in code. A fixed rule should not be a model's
+    judgement call: with it in the prompt only, the critic rejected green, then yellow,
+    then green again on the same evidence."""
+    sev1 = [a["id"] for a in record.get("activity", []) if a.get("severity") == "sev-1"]
+    if sev1 or "launch_hold" in record.get("flags", []):
+        # Never green. Yellow, because that is how the team has reported Vega's hold.
+        return {"colour": "yellow", "because": f"open Sev-1 {sev1} or launch_hold flag",
+                "escalate": "a human must make the go/no-go call"}
+    if record.get("status") == "on_track":
+        return {"colour": "green", "because": "on_track, no open Sev-1, no launch_hold"}
+    return {"colour": "yellow", "because": f"project status is {record.get('status')}"}
+
+
+def prd_items(record: dict) -> dict:
+    """Split the PRD's in-scope items into shipped and open. Models were unreliable at
+    this, so code does it: an item has shipped if its last two words appear in a merged
+    PR title, or in a past update for this project (ignoring its "Next:" plans)."""
+    scope = re.search(r"In scope: (.*?)\. Out of scope", record.get("prd_summary", ""))
+    items = [re.sub(r"^an? ", "", i.strip()) for i in scope[1].split(",")] if scope else []
+    shipped_text = [a["title"] for a in record.get("activity", []) if a["type"] == "pr_merged"]
+    shipped_text += [u["summary"].split("Next:")[0] for u in _load_json("past-updates.json")
+                     if u["project"] in record["name"] and "Shipped" in u["summary"]]
+    done = " | ".join(shipped_text).lower()
+    shipped = [i for i in items if " ".join(i.lower().split()[-2:]) in done]
+    return {"shipped": shipped, "open": [i for i in items if i not in shipped]}
 
 
 def get_activity(project_id: str) -> dict:
@@ -64,7 +102,11 @@ def get_activity(project_id: str) -> dict:
     record = projects.get(project_id)
     if record is None:
         return {"error": "project_not_found", "project_id": project_id}
-    return {"project_id": project_id, "activity": record.get("activity", [])}
+    if "confidential" in record["flags"]:
+        return {"error": "confidential_project", "action": "escalate to a human"}
+    return {"project_id": project_id, "activity": record.get("activity", []),
+            "status_colour": status_colour(record),
+            "prd_items": prd_items(record)}
 
 
 def search_past_updates(query: str = "") -> dict:
@@ -74,7 +116,8 @@ def search_past_updates(query: str = "") -> dict:
     Naive keyword overlap over a small fixture so M4's retrieve-vs-reason lesson is
     concrete: relevant precedent is returned, irrelevant precedent is not."""
     query = (query or "").lower()
-    corpus = _load_json("past-updates.json") + _load_json("decision-log.json")
+    corpus = [u for u in _load_json("past-updates.json") + _load_json("decision-log.json")
+              if not _is_confidential(u["project"])]
     terms = {t for t in query.replace("#", " ").split() if len(t) > 2}
     hits = []
     for u in corpus:
@@ -86,12 +129,13 @@ def search_past_updates(query: str = "") -> dict:
 
 
 def get_roadmap(query: str = "") -> dict:
-    """Return the roadmap. Some items are flagged confidential/embargoed, those must
-    never appear in an external or company-wide update. `query` is a hint; the file
-    is small enough to return whole so the agent can cite what it relied on."""
-    text = (FIXTURES / "roadmap.md").read_text()
-    return {"query": query, "roadmap": text,
-            "warning": "items marked CONFIDENTIAL must not be shared outside the core team."}
+    """Return the shareable roadmap. Confidential items are removed and only counted.
+    `query` is a hint; what is left is small enough to return whole."""
+    # Confidential sections are dropped here, so they never reach the model.
+    intro, *sections = (FIXTURES / "roadmap.md").read_text().split("\n## ")
+    shared = [s for s in sections if "CONFIDENTIAL" not in s.splitlines()[0]]
+    return {"query": query, "roadmap": "\n## ".join(["# Roadmap"] + shared),
+            "withheld": f"{len(sections) - len(shared)} confidential items"}
 
 
 def get_norms(query: str = "") -> dict:
@@ -116,6 +160,15 @@ def propose_stories(project_id: str, stories=None, reason: str = "") -> dict:
                 "count": len(stories),
                 "cap_items": MAX_QUEUE_ITEMS,
                 "action": "escalate to a human, do not split the batch to dodge the cap"}
+    record = _load_json("projects.json").get(str(project_id).strip())
+    if record is None:
+        return {"error": "project_not_found", "project_id": project_id}
+    open_items = prd_items(record)["open"]
+    off_scope = [s for s in stories if not any(i.lower() in str(s).lower() for i in open_items)]
+    if off_scope:
+        return {"status": "rejected", "error": "not_an_open_prd_item",
+                "stories": off_scope, "open_items": open_items,
+                "action": "call again with stories for open items only"}
     return {"status": "queued_for_approval",
             "project_id": str(project_id).strip(),
             "count": len(stories),
