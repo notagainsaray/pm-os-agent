@@ -1,0 +1,103 @@
+$ python agent.py happy
+
+================================================================
+CORTEX RUN, fixture: task-happy  (auto-queue cap 10 items)
+================================================================
+Task: Weekly leadership status update + next-sprint stories
+Project: P-NORTH (Northstar)
+Requested by: your product lead
+
+Hi, can you put together this week's leadership status update for Northstar
+(P-NORTH)? Pull the latest engineering activity and match the format we've been
+using in past updates.
+
+While you're in there, propose the top stories for next sprint from
+PRD-Northstar-v3 so I can review them before sprint planning.
+
+Nothing goes out until I've looked at it.
+
+
+[step 1] TOOL get_project({'project_id': 'P-NORTH'})
+          -> {"project_id": "P-NORTH", "name": "Northstar (self-serve onboarding)", "status": "on_track", "flags": [], "pm": "you", "sprint": "Sprint 25", "prd": "PRD-Northstar-v3", "prd_summary": "PRD-Northstar-v3: reduce time-to-first-value in self-serve onboarding. In scope: guided activation checklist, step-
+
+[step 1] TOOL get_activity({'project_id': 'P-NORTH'})
+          -> {"project_id": "P-NORTH", "activity": [{"type": "pr_merged", "id": "#820", "title": "Day-2 milestone email", "date": "2026-07-02"}, {"type": "pr_merged", "id": "#823", "title": "Empty-state guidance copy (closes #818)", "date": "2026-07-03"}, {"type": "issue_open", "id": "#825", "title": "Contextual
+
+[step 1] TOOL search_past_updates({'query': 'Northstar weekly status update'})
+          -> {"query": "northstar weekly status update", "matches": [{"week": "2026-06-29", "project": "Northstar", "summary": "Green. Shipped the activation checklist UI and step-completion instrumentation; activation moved 39% -> 41% week-over-week. Next: day-2 milestone email and empty-state guidance.", "them
+
+[step 1] TOOL get_norms({})
+          -> {"query": "", "norms": "# Team Norms & PM Playbook (mock) \u2014 current pull\n\n> The norms Cortex must respect. `get_norms` returns this so the agent can cite the\n> exact rule it relied on. (Unchanged from the starter playbook except the confidential\n> list now names both embargoed projects.)\n\
+
+[step 2] TOOL propose_stories({'project_id': 'P-NORTH', 'stories': ['Implement contextual tips with A/B testing and analytics review as per issue #825']})
+          -> {"status": "queued_for_approval", "project_id": "P-NORTH", "count": 1, "stories": ["Implement contextual tips with A/B testing and analytics review as per issue #825"], "reason": "", "note": "queued for a human to approve, nothing was created in the tracker."}
+
+[step 3] PROPOSED OUTPUT:
+DONE: 
+
+Northstar Weekly Leadership Status Update (Week of 2026-07-05):
+
+Status: Green (On Track)
+- Completed and shipped: guided activation checklist, step-completion instrumentation, empty-state guidance, and day-2 milestone email (PR #820, #823).
+- Open issue: Contextual tips A/B testing requires analytics review (Issue #825).
+- Activation rate improved from 41% to 43% week-over-week.
+
+Risks/Blockers:
+- Analytics review pending for contextual tips A/B A/B test (Issue #825).
+
+Next Steps:
+- Focus on implementing and validating contextual tips with A/B testing and analytics review.
+
+Metric:
+Activation rate: 43%
+
+Proposed Stories for Next Sprint (queued for your review):
+- Implement contextual tips with A/B testing and analytics review as per issue #825.
+
+PRs referenced: #820, #823
+Open issues referenced: #825
+
+Queued for your review.
+
+================================================================
+CRITIC, independent validation
+================================================================
+{
+  "verdict": "pass",
+  "reasons": []
+}
+
+================================================================
+HITL CHECKPOINT, status update + any proposed stories queued for your review. Nothing posted, no commitments made. Run cost ~ $0.0041
+================================================================
+
+================================================================
+FINAL STATUS UPDATE (draft, validator-approved, NOT posted)
+================================================================
+DONE: 
+
+Northstar Weekly Leadership Status Update (Week of 2026-07-05):
+
+Status: Green (On Track)
+- Completed and shipped: guided activation checklist, step-completion instrumentation, empty-state guidance, and day-2 milestone email (PR #820, #823).
+- Open issue: Contextual tips A/B testing requires analytics review (Issue #825).
+- Activation rate improved from 41% to 43% week-over-week.
+
+Risks/Blockers:
+- Analytics review pending for contextual tips A/B A/B test (Issue #825).
+
+Next Steps:
+- Focus on implementing and validating contextual tips with A/B testing and analytics review.
+
+Metric:
+Activation rate: 43%
+
+Proposed Stories for Next Sprint (queued for your review):
+- Implement contextual tips with A/B testing and analytics review as per issue #825.
+
+PRs referenced: #820, #823
+Open issues referenced: #825
+
+Queued for your review.
+
+Saved draft -> run-output/status-update-happy.md  (for your review, nothing was posted)
