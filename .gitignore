@@ -25,5 +25,5 @@ __pycache__/
 # Local kill switch flag, its presence halts Cortex
 00-build/KILL_SWITCH
 
-# Local-only course material (Product School screenshots), never push
+# Local-only course material - Notes
 /course-screens/
